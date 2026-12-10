@@ -1,0 +1,51 @@
+import { useEffect, useState } from "react";
+import { AuthContext } from "./auth-context";
+import {
+  login as loginService,
+  logout as logoutService,
+  getCurrentUser,
+} from "../services/auth.service";
+
+function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const data = await getCurrentUser();
+        setUser(data.user);
+      } catch {
+        setUser(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    checkAuth();
+  }, []);
+
+  const login = async (credentials) => {
+    const data = await loginService(credentials);
+    setUser(data.user);
+    return data.user;
+  };
+
+  const logout = async () => {
+    try {
+      await logoutService();
+    } finally {
+      setUser(null);
+    }
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{ user, loading, isAuthenticated: Boolean(user), login, logout }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export default AuthProvider;
