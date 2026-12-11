@@ -7,6 +7,10 @@ import RoleRoute from "./routes/RoleRoute";
 import ClientLayout from "./layouts/ClientLayout";
 import TechnicienLayout from "./layouts/TechnicienLayout";
 
+import { useAuth } from "./hooks/useAuth";
+
+import PublicRoute from "./routes/PublicRoute";
+
 function ClientDashboard() {
   return <h1>Client Dashboard</h1>;
 }
@@ -23,35 +27,51 @@ function NotFound() {
   return <h1>404 - Page introuvable</h1>;
 }
 
+function RootRedirect() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return <p>Chargement...</p>;
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user.role === "client") {
+    return <Navigate to="/client/dashboard" replace />;
+  }
+
+  if (user.role === "technicien") {
+    return <Navigate to="/technicien/dashboard" replace />;
+  }
+
+  return <Navigate to="/unauthorized" replace />;
+}
+
 function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
+      <Route element={<PublicRoute />}>
+        <Route path="/login" element={<Login />} />
+      </Route>
 
       <Route element={<ProtectedRoute />}>
-        {/* Routes CLIENT */}
         <Route element={<RoleRoute allowedRoles={["client"]} />}>
           <Route path="/client" element={<ClientLayout />}>
-            <Route
-              path="dashboard"
-              element={<ClientDashboard />}
-            />
+            <Route path="dashboard" element={<ClientDashboard />} />
           </Route>
         </Route>
 
-        {/* Routes TECHNICIEN */}
         <Route element={<RoleRoute allowedRoles={["technicien"]} />}>
           <Route path="/technicien" element={<TechnicienLayout />}>
-            <Route
-              path="dashboard"
-              element={<TechnicienDashboard />}
-            />
+            <Route path="dashboard" element={<TechnicienDashboard />} />
           </Route>
         </Route>
       </Route>
 
       <Route path="/unauthorized" element={<Unauthorized />} />
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/" element={<RootRedirect />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
