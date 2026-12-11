@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -76,9 +75,7 @@ function Login() {
                 {...register("email")}
               />
               {errors.email && (
-                <p className="error-message">
-                  {errors.email.message}
-                </p>
+                <p className="error-message">{errors.email.message}</p>
               )}
             </div>
 
@@ -91,9 +88,7 @@ function Login() {
                 {...register("password")}
               />
               {errors.password && (
-                <p className="error-message">
-                  {errors.password.message}
-                </p>
+                <p className="error-message">{errors.password.message}</p>
               )}
             </div>
 
@@ -123,18 +118,9 @@ function Login() {
           <div className="quote-icon">“</div>
 
           <blockquote>
-            Une gestion simplifiée des interventions.
-            Une meilleure coordination des équipes.
-            Des interventions plus rapides et efficaces.
+            Une gestion simplifiée des interventions. Une meilleure coordination
+            des équipes. Des interventions plus rapides et efficaces.
           </blockquote>
-
-          <div className="testimonial-author">
-            <div className="author-avatar">GA</div>
-            <div>
-              <strong>GeoAssist Team</strong>
-              <span>Smart Field Management</span>
-            </div>
-          </div>
         </div>
 
         <div className="city-illustration" aria-hidden="true">
