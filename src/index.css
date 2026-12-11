@@ -71,3 +71,19 @@ a {
 img {
   max-width: 100%;
 }
+
+.client-layout,
+.technicien-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f0f0e6;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.main-content main {
+  width: 100%;
+}

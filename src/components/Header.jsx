@@ -1,3 +1,4 @@
+import "./Header.css";
 import { useAuth } from "../hooks/useAuth";
 
 function Header() {

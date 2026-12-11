@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import "./SideBar.css";
 
 function Sidebar() {
   const { user } = useAuth();

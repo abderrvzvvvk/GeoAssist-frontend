@@ -11,13 +11,8 @@ import { useAuth } from "./hooks/useAuth";
 
 import PublicRoute from "./routes/PublicRoute";
 
-function ClientDashboard() {
-  return <h1>Client Dashboard</h1>;
-}
-
-function TechnicienDashboard() {
-  return <h1>Technicien Dashboard</h1>;
-}
+import ClientDashboard from "./pages/client/ClientDashboard";
+import TechnicienDashboard from "./pages/technicien/TechnicienDashboard"
 
 function Unauthorized() {
   return <h1>403 - Accès non autorisé</h1>;
