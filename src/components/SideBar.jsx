@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import "./SideBar.css";
 
-function Sidebar() {
+function Sidebar({ isOpen, onClose }) {
   const { user } = useAuth();
 
   const clientLinks = [
@@ -20,7 +20,7 @@ function Sidebar() {
     user?.role === "client" ? clientLinks : technicienLinks;
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
       <h2>GeoAssist</h2>
 
       <nav>
@@ -28,6 +28,7 @@ function Sidebar() {
           <NavLink
             key={link.path}
             to={link.path}
+            onClick={onClose}
             className={({ isActive }) =>
               isActive ? "nav-link active" : "nav-link"
             }

@@ -1,0 +1,234 @@
+
+/* ===== Client Sites Page ===== */
+
+.client-sites {
+  padding: 24px;
+}
+
+.client-sites-header {
+  margin-bottom: 24px;
+}
+
+.client-sites-header h1 {
+  margin: 0 0 8px;
+  color: #172033;
+  font-size: 26px;
+}
+
+.client-sites-header p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* ===== Main Layout ===== */
+
+.sites-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.map-panel,
+.form-panel {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.map-panel h2,
+.form-panel h2 {
+  margin: 0 0 16px;
+  color: #172033;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ===== Map ===== */
+
+.map-panel {
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* ===== Form Panel ===== */
+
+.form-panel {
+  padding: 28px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.form-panel h2 {
+  margin-bottom: 8px;
+}
+
+.form-hint {
+  margin: 0 0 24px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ===== Form Layout ===== */
+
+.form-panel form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Form fields */
+
+.form-panel form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Description and sector take full width */
+
+.form-panel form > div:nth-child(3),
+.form-panel form > div:nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+/* Labels */
+
+.form-panel form label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Inputs, select and textarea */
+
+.form-panel form input,
+.form-panel form select,
+.form-panel form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #172033;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+/* Focus */
+
+.form-panel form input:focus,
+.form-panel form select:focus,
+.form-panel form textarea:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Read-only coordinates */
+
+.form-panel form input[readonly] {
+  background: #e2e8f0;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+/* Textarea */
+
+.form-panel form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* ===== Validation Messages ===== */
+
+.form-panel .error-message {
+  margin: 0;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.form-panel .success-message {
+  margin: 0;
+  color: #16a34a;
+  font-size: 14px;
+}
+
+/* Position error under coordinates */
+
+.position-error {
+  grid-column: 1 / -1;
+  margin: -10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* ===== Submit Button ===== */
+
+.form-panel form button[type="submit"] {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding: 13px 20px;
+  border: 1px solid #185b40;
+  border-radius: 8px;
+  background: #185b40;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.form-panel form button[type="submit"]:hover {
+  border-color: #185b40;
+  background: #ffffff;
+  color: #185b40;
+}
+
+.form-panel form button[type="submit"]:disabled {
+  border-color: #94a3b8;
+  background: #94a3b8;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 650px) {
+  .client-sites {
+    padding: 16px;
+  }
+
+  .map-panel,
+  .form-panel {
+    padding: 18px;
+  }
+
+  .form-panel form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-panel form > div:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .map-panel h2,
+  .form-panel h2 {
+    font-size: 19px;
+  }
+}

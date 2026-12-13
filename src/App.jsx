@@ -12,7 +12,8 @@ import { useAuth } from "./hooks/useAuth";
 import PublicRoute from "./routes/PublicRoute";
 
 import ClientDashboard from "./pages/client/ClientDashboard";
-import TechnicienDashboard from "./pages/technicien/TechnicienDashboard"
+import TechnicienDashboard from "./pages/technicien/TechnicienDashboard";
+import ClientSites from "./pages/client/ClientSites";
 
 function Unauthorized() {
   return <h1>403 - Accès non autorisé</h1>;
@@ -55,6 +56,7 @@ function App() {
         <Route element={<RoleRoute allowedRoles={["client"]} />}>
           <Route path="/client" element={<ClientLayout />}>
             <Route path="dashboard" element={<ClientDashboard />} />
+            <Route path="sites" element={<ClientSites />} />
           </Route>
         </Route>
 

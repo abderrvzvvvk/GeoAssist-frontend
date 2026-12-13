@@ -1,7 +1,7 @@
 import "./Header.css";
 import { useAuth } from "../hooks/useAuth";
 
-function Header() {
+function Header({ onMenuClick }) {
   const { user, logout } = useAuth();
 
   const handleLogout = async () => {
@@ -14,12 +14,22 @@ function Header() {
 
   return (
     <header className="header">
-      <div>
-        <h3>Bienvenue, {user?.name}</h3>
-        <p>{user?.role}</p>
+      <div className="header-left">
+        <button
+          className="menu-button"
+          onClick={onMenuClick}
+          aria-label="Ouvrir le menu"
+        >
+          ☰
+        </button>
+
+        <div>
+          <h3>Bienvenue, {user?.name}</h3>
+          <p>{user?.role}</p>
+        </div>
       </div>
 
-      <button onClick={handleLogout}>
+      <button className="logout-button" onClick={handleLogout}>
         Déconnexion
       </button>
     </header>
