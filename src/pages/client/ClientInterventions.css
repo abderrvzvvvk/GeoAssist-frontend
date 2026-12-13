@@ -345,3 +345,10 @@
     width: 100%;
   }
 }
+
+.intervention-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}

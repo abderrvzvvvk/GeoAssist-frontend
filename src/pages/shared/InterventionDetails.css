@@ -1,0 +1,257 @@
+
+.intervention-details {
+  width: 100%;
+  padding: 25px;
+  color: #1f2937;
+}
+
+/* Header */
+.details-header {
+  margin-bottom: 25px;
+}
+
+.details-header h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  color: #111827;
+}
+
+.details-header p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* General card */
+.details-card {
+  padding: 24px;
+  margin-bottom: 25px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.details-card h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  color: #111827;
+}
+
+/* Intervention information */
+.intervention-main-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.intervention-main-info p {
+  line-height: 1.7;
+  color: #6b7280;
+}
+
+.intervention-status {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Timeline */
+.details-timeline {
+  position: relative;
+  padding-left: 25px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 25px 25px;
+  border-left: 2px solid #dbeafe;
+}
+
+.timeline-item:last-child {
+  border-left: 2px solid transparent;
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  background: #2563eb;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #bfdbfe;
+}
+
+.timeline-item h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #1f2937;
+}
+
+.timeline-item p {
+  margin: 5px 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* Observations */
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.note-card {
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.note-card p {
+  margin: 0 0 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+/* Empty state */
+.details-empty {
+  padding: 25px;
+  text-align: center;
+  color: #9ca3af;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+}
+
+/* Loading and error */
+.details-loading,
+.details-error {
+  padding: 40px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.details-error {
+  color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .intervention-details {
+    padding: 15px;
+  }
+
+  .details-card {
+    padding: 18px;
+  }
+
+  .details-header h1 {
+    font-size: 23px;
+  }
+
+  .note-meta {
+    flex-direction: column;
+  }
+}
+
+/* Formulaire d'ajout d'observation */
+.note-form {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.note-form h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.note-form textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 14px;
+  color: #374151;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.note-form textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.note-form textarea::placeholder {
+  color: #9ca3af;
+}
+
+.note-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.note-form-footer span {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.note-form-footer button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.note-form-footer button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.note-form-footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.note-success {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 13px;
+}

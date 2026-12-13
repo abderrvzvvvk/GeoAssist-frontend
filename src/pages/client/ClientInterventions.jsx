@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import {
   createIntervention,
@@ -232,7 +233,11 @@ function ClientInterventions() {
         ) : (
           <div className="interventions-grid">
             {interventions.map((intervention) => (
-              <article key={intervention._id} className="intervention-card">
+              <Link
+                key={intervention._id}
+                to={`/client/interventions/${intervention._id}`}
+                className="intervention-card"
+              >
                 <div className="intervention-card-header">
                   <h3>{intervention.titre}</h3>
 
@@ -262,7 +267,7 @@ function ClientInterventions() {
                       : "Non disponible"}
                   </p>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         )}
