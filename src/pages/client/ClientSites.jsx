@@ -1,20 +1,25 @@
-
 import { useEffect, useState } from "react";
+
 import SitesMap from "../../components/SitesMap";
 import SiteForm from "../../components/SiteForm";
+
 import {
   getMySites,
   createSite,
   updateSite,
 } from "../../services/site.service";
+
 import { getAllSecteurs } from "../../services/secteur.service";
+
 import "./ClientSites.css";
 
 function ClientSites() {
   const [sites, setSites] = useState([]);
   const [secteurs, setSecteurs] = useState([]);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   const [selectedPosition, setSelectedPosition] = useState(null);
   const [selectedSite, setSelectedSite] = useState(null);
 
@@ -39,30 +44,32 @@ function ClientSites() {
     fetchData();
   }, []);
 
-
   const handleSubmitSite = async (siteData) => {
-    if (selectedSite) {
-      await updateSite(selectedSite._id, siteData);
-    } else {
-      await createSite(siteData);
+    try {
+      if (selectedSite) {
+        await updateSite(selectedSite._id, siteData);
+      } else {
+        await createSite(siteData);
+      }
+
+      const updatedSites = await getMySites();
+      setSites(updatedSites);
+
+      setSelectedSite(null);
+      setSelectedPosition(null);
+    } catch (error) {
+      console.error("Erreur lors de l'enregistrement du site :", error);
+      throw error;
     }
-
-
-    const updatedSites = await getMySites();
-    setSites(updatedSites);
-
-    setSelectedSite(null);
-    setSelectedPosition(null);
   };
-
 
   const handleSiteSelect = (site) => {
     setSelectedSite(site);
     setSelectedPosition(null);
   };
 
-
   const handleLocationSelect = (position) => {
+    setSelectedSite(null);
     setSelectedPosition(position);
   };
 
@@ -78,6 +85,7 @@ function ClientSites() {
     <section className="client-sites">
       <header className="client-sites-header">
         <h1>Mes sites et secteurs</h1>
+
         <p>
           Sélectionnez un emplacement sur la carte, puis renseignez les
           informations du site.
@@ -97,9 +105,7 @@ function ClientSites() {
         </div>
 
         <div className="form-panel">
-          <h2>
-            {selectedSite ? "Modifier un site" : "Ajouter un site"}
-          </h2>
+          <h2>{selectedSite ? "Modifier un site" : "Ajouter un site"}</h2>
 
           <p className="form-hint">
             {selectedSite
