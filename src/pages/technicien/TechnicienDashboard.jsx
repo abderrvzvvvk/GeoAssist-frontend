@@ -1,3 +1,4 @@
+import TechnicienAvailability from "./TechnicienAvailability";
 
 function TechnicienDashboard() {
   return (
@@ -6,6 +7,8 @@ function TechnicienDashboard() {
         <h1>Tableau de bord</h1>
         <p>Bienvenue dans votre espace technicien GeoAssist.</p>
       </div>
+
+      <TechnicienAvailability />
     </section>
   );
 }

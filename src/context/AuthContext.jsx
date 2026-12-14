@@ -39,9 +39,23 @@ function AuthProvider({ children }) {
     }
   };
 
+  const updateUser = (updatedData) => {
+    setUser((prevUser) => ({
+      ...prevUser,
+      ...updatedData,
+    }));
+  };
+
   return (
     <AuthContext.Provider
-      value={{ user, loading, isAuthenticated: Boolean(user), login, logout }}
+      value={{
+        user,
+        loading,
+        isAuthenticated: Boolean(user),
+        login,
+        logout,
+        updateUser,
+      }}
     >
       {children}
     </AuthContext.Provider>

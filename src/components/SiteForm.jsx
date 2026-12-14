@@ -31,7 +31,6 @@ function SiteForm({
     },
   });
 
-
   useEffect(() => {
     if (initialData) {
       reset({
@@ -52,11 +51,7 @@ function SiteForm({
         longitude: "",
       });
     }
-
-    // setSubmitError("");
-    // setSubmitSuccess("");
   }, [initialData, reset]);
-
 
   useEffect(() => {
     if (selectedPosition) {
@@ -67,9 +62,6 @@ function SiteForm({
       setValue("longitude", selectedPosition.longitude, {
         shouldValidate: true,
       });
-
-    //   setSubmitError("");
-    //   setSubmitSuccess("");
     }
   }, [selectedPosition, setValue]);
 
