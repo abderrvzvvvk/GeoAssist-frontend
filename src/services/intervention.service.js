@@ -5,8 +5,10 @@ export const createIntervention = async (interventionData) => {
     return data;
 };
 
-export const getInterventions = async () => {
-    const { data } = await api.get("/interventions");
+export const getInterventions = async (filters = {}) => {
+    const { data } = await api.get("/interventions", {
+        params: filters,
+    });
     return data.data;
 };
 
@@ -24,5 +26,25 @@ export const addInterventionNote = async (id, contenu) => {
     const { data } = await api.post(`/interventions/${id}/notes`, {
         contenu,
     });
+    return data.data;
+};
+
+export const takeChargeIntervention = async (id, radius) => {
+    const { data } = await api.patch(
+        `/interventions/${id}/prise-en-charge`,
+        null,
+        {
+            params: { radius },
+        }
+    );
+
+    return data.data;
+};
+
+export const getNearbyInterventions = async (radius) => {
+    const { data } = await api.get("/interventions/proches", {
+        params: { radius },
+    });
+
     return data.data;
 };

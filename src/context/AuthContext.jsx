@@ -25,10 +25,26 @@ function AuthProvider({ children }) {
     checkAuth();
   }, []);
 
+  const refreshUser = async () => {
+    try {
+      const data = await getCurrentUser();
+      setUser(data.user);
+      return data.user;
+    } catch {
+      return null;
+    }
+  };
+
   const login = async (credentials) => {
     const data = await loginService(credentials);
-    setUser(data.user);
-    return data.user;
+    try {
+      const me = await getCurrentUser();
+      setUser(me.user);
+      return me.user;
+    } catch {
+      setUser(data.user);
+      return data.user;
+    }
   };
 
   const logout = async () => {
@@ -55,6 +71,7 @@ function AuthProvider({ children }) {
         login,
         logout,
         updateUser,
+        refreshUser,
       }}
     >
       {children}

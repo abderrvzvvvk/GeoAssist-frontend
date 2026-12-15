@@ -13,6 +13,7 @@ import PublicRoute from "./routes/PublicRoute";
 
 import ClientDashboard from "./pages/client/ClientDashboard";
 import TechnicienDashboard from "./pages/technicien/TechnicienDashboard";
+import TechnicienInterventions from "./pages/technicien/TechnicienInterventions";
 import ClientSites from "./pages/client/ClientSites";
 
 import ClientInterventions from "./pages/client/ClientInterventions";
@@ -69,6 +70,7 @@ function App() {
         <Route element={<RoleRoute allowedRoles={["technicien"]} />}>
           <Route path="/technicien" element={<TechnicienLayout />}>
             <Route path="dashboard" element={<TechnicienDashboard />} />
+            <Route path="interventions" element={<TechnicienInterventions />} />
             <Route path="interventions/:id" element={<InterventionDetails />} />
           </Route>
         </Route>
