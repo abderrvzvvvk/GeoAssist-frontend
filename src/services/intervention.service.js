@@ -32,7 +32,7 @@ export const addInterventionNote = async (id, contenu) => {
 export const takeChargeIntervention = async (id, radius) => {
     const { data } = await api.patch(
         `/interventions/${id}/prise-en-charge`,
-        null,
+        {},
         {
             params: { radius },
         }
@@ -46,5 +46,15 @@ export const getNearbyInterventions = async (radius) => {
         params: { radius },
     });
 
+    return data.data;
+};
+
+export const startIntervention = async (id) => {
+    const { data } = await api.patch(`/interventions/${id}/demarrer`);
+    return data.data;
+};
+
+export const finishIntervention = async (id) => {
+    const { data } = await api.patch(`/interventions/${id}/terminer`);
     return data.data;
 };

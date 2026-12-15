@@ -61,6 +61,119 @@
   color: #92400e;
 }
 
+.intervention-status.status-en_attente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.intervention-status.status-affectee {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.intervention-status.status-en_cours {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.intervention-status.status-terminee {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Technician mission actions */
+.intervention-actions {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.action-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.action-btn--start {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.action-btn--start:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.action-btn--finish {
+  background-color: #185b40;
+  color: #ffffff;
+}
+
+.action-btn--finish:hover:not(:disabled) {
+  background-color: #10432e;
+}
+
+.action-btn--cancel {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.action-btn--cancel:hover:not(:disabled) {
+  background-color: #d1d5db;
+}
+
+.finish-confirm-box {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  background-color: #fffbeb;
+}
+
+.finish-confirm-box p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.finish-confirm-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.action-message {
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.action-message--error {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.action-message--success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
 /* Timeline */
 .details-timeline {
   position: relative;

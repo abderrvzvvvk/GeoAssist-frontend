@@ -5,6 +5,8 @@ import {
   getInterventionById,
   getInterventionHistory,
   addInterventionNote,
+  startIntervention,
+  finishIntervention,
 } from "../../services/intervention.service";
 import { useAuth } from "../../hooks/useAuth";
 
@@ -25,7 +27,29 @@ function InterventionDetails() {
   const [noteError, setNoteError] = useState("");
   const [noteSuccess, setNoteSuccess] = useState("");
 
+  const [actionLoading, setActionLoading] = useState(false);
+  const [actionError, setActionError] = useState("");
+  const [actionSuccess, setActionSuccess] = useState("");
+  const [showFinishConfirm, setShowFinishConfirm] = useState(false);
+
+  const sortHistory = (historiqueData) =>
+    [...historiqueData].sort(
+      (a, b) => new Date(a.dateModification) - new Date(b.dateModification),
+    );
+
+  const refreshDetails = async () => {
+    const [interventionData, historiqueData] = await Promise.all([
+      getInterventionById(id),
+      getInterventionHistory(id),
+    ]);
+
+    setIntervention(interventionData);
+    setHistorique(sortHistory(historiqueData));
+  };
+
   useEffect(() => {
+    let cancelled = false;
+
     const fetchDetails = async () => {
       try {
         const [interventionData, historiqueData] = await Promise.all([
@@ -33,8 +57,9 @@ function InterventionDetails() {
           getInterventionHistory(id),
         ]);
 
-        setIntervention(interventionData);
+        if (cancelled) return;
 
+        setIntervention(interventionData);
         setHistorique(
           [...historiqueData].sort(
             (a, b) =>
@@ -42,17 +67,24 @@ function InterventionDetails() {
           ),
         );
       } catch (error) {
+        if (cancelled) return;
         console.error("Erreur de chargement :", error);
         setError(
           error.response?.data?.message ||
             "Impossible de charger les détails de l'intervention.",
         );
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
 
     fetchDetails();
+
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
   const handleSubmitNote = async (e) => {
@@ -74,18 +106,7 @@ function InterventionDetails() {
       setNoteSuccess("");
 
       await addInterventionNote(id, noteContent.trim());
-
-      const [interventionData, historiqueData] = await Promise.all([
-        getInterventionById(id),
-        getInterventionHistory(id),
-      ]);
-
-      setIntervention(interventionData);
-      setHistorique(
-        [...historiqueData].sort(
-          (a, b) => new Date(a.dateModification) - new Date(b.dateModification),
-        ),
-      );
+      await refreshDetails();
 
       setNoteContent("");
       setNoteSuccess("Observation ajoutée avec succès.");
@@ -97,6 +118,51 @@ function InterventionDetails() {
       );
     } finally {
       setNoteLoading(false);
+    }
+  };
+
+  const handleStartIntervention = async () => {
+    try {
+      setActionLoading(true);
+      setActionError("");
+      setActionSuccess("");
+      setShowFinishConfirm(false);
+
+      await startIntervention(id);
+      await refreshDetails();
+
+      setActionSuccess("Intervention démarrée avec succès.");
+    } catch (error) {
+      console.error("Erreur lors du démarrage :", error);
+      setActionError(
+        error.response?.data?.message ||
+          "Impossible de démarrer l'intervention.",
+      );
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleConfirmFinish = async () => {
+    try {
+      setActionLoading(true);
+      setActionError("");
+      setActionSuccess("");
+
+      await finishIntervention(id);
+      await refreshDetails();
+
+      setShowFinishConfirm(false);
+      setActionSuccess("Intervention terminée avec succès.");
+    } catch (error) {
+      console.error("Erreur lors de la clôture :", error);
+      setShowFinishConfirm(false);
+      setActionError(
+        error.response?.data?.message ||
+          "Impossible de terminer l'intervention.",
+      );
+    } finally {
+      setActionLoading(false);
     }
   };
 
@@ -129,10 +195,22 @@ function InterventionDetails() {
     TERMINEE: "Terminée",
   };
 
+  const currentUserId = user?.id || user?._id;
+  const assignedTechnicienId =
+    intervention.technicien?._id || intervention.technicien;
+
   const isClient = user?.role === "client";
 
   const isAssignedTechnicien =
-    user?.role === "technicien" && intervention.technicien?._id === user?._id;
+    user?.role === "technicien" &&
+    Boolean(currentUserId) &&
+    assignedTechnicienId === currentUserId;
+
+  const canStart =
+    isAssignedTechnicien && intervention.statut === "AFFECTEE";
+
+  const canFinish =
+    isAssignedTechnicien && intervention.statut === "EN_COURS";
 
   const canAddNote =
     intervention.statut !== "TERMINEE" && (isClient || isAssignedTechnicien);
@@ -160,6 +238,20 @@ function InterventionDetails() {
               <strong>Date de création :</strong>{" "}
               {formatDate(intervention.dateCreation)}
             </p>
+
+            {intervention.dateDebut && (
+              <p>
+                <strong>Date de démarrage :</strong>{" "}
+                {formatDate(intervention.dateDebut)}
+              </p>
+            )}
+
+            {intervention.dateFin && (
+              <p>
+                <strong>Date de clôture :</strong>{" "}
+                {formatDate(intervention.dateFin)}
+              </p>
+            )}
           </div>
 
           <span
@@ -168,6 +260,81 @@ function InterventionDetails() {
             {statusLabels[intervention.statut] || intervention.statut}
           </span>
         </div>
+
+        {isAssignedTechnicien &&
+          (canStart || canFinish || actionError || actionSuccess) && (
+            <div className="intervention-actions">
+              {canStart && (
+                <button
+                  type="button"
+                  className="action-btn action-btn--start"
+                  onClick={handleStartIntervention}
+                  disabled={actionLoading}
+                >
+                  {actionLoading
+                    ? "Démarrage..."
+                    : "Démarrer l'intervention"}
+                </button>
+              )}
+
+              {canFinish && !showFinishConfirm && (
+                <button
+                  type="button"
+                  className="action-btn action-btn--finish"
+                  onClick={() => {
+                    setActionError("");
+                    setActionSuccess("");
+                    setShowFinishConfirm(true);
+                  }}
+                  disabled={actionLoading}
+                >
+                  Terminer l&apos;intervention
+                </button>
+              )}
+
+              {canFinish && showFinishConfirm && (
+                <div className="finish-confirm-box" role="alertdialog">
+                  <p>
+                    Confirmez-vous la clôture de cette intervention ? Cette
+                    action est définitive.
+                  </p>
+                  <div className="finish-confirm-buttons">
+                    <button
+                      type="button"
+                      className="action-btn action-btn--finish"
+                      onClick={handleConfirmFinish}
+                      disabled={actionLoading}
+                    >
+                      {actionLoading ? "Clôture..." : "Confirmer la clôture"}
+                    </button>
+                    <button
+                      type="button"
+                      className="action-btn action-btn--cancel"
+                      onClick={() => setShowFinishConfirm(false)}
+                      disabled={actionLoading}
+                    >
+                      Annuler
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {actionError && (
+                <p className="action-message action-message--error" role="alert">
+                  {actionError}
+                </p>
+              )}
+
+              {actionSuccess && (
+                <p
+                  className="action-message action-message--success"
+                  role="status"
+                >
+                  {actionSuccess}
+                </p>
+              )}
+            </div>
+          )}
       </div>
 
       {/* Historique */}
